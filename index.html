@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skull Server — Приватный сервер Minecraft</title>
+  <style>
+    :root {
+      --bg: #0f0f13;
+      --card-bg: #1a1a24;
+      --accent: #8b5cf6;
+      --accent-hover: #7c3aed;
+      --text: #f3f4f6;
+      --text-dim: #9ca3af;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 15px;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* Шапка сайта */
+    header {
+      text-align: center;
+      padding: 40px 0 20px;
+    }
+
+    .logo {
+      font-size: 3rem;
+      margin-bottom: 5px;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #a78bfa, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    p.subtitle {
+      color: var(--text-dim);
+      font-size: 1rem;
+      margin-top: 5px;
+    }
+
+    /* Плашка с IP */
+    .ip-card {
+      background: var(--card-bg);
+      border: 1px solid #2e2e3e;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      margin: 25px 0;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .ip-box {
+      display: inline-block;
+      background: #111118;
+      border: 1px dashed var(--accent);
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 1.2rem;
+      color: #a78bfa;
+      margin: 10px 0;
+      word-break: break-all;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      margin-top: 10px;
+    }
+
+    .btn:active {
+      background: var(--accent-hover);
+    }
+
+    /* Сетка карточек */
+    .section {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+      border: 1px solid #2e2e3e;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+      color: #a78bfa;
+    }
+
+    ul {
+      list-style-type: none;
+    }
+
+    li {
+      margin-bottom: 10px;
+      padding-left: 20px;
+      position: relative;
+    }
+
+    li::before {
+      content: "•";
+      color: var(--accent);
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    /* Подвал */
+    footer {
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.85rem;
+      margin-top: 40px;
+      padding-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- Header -->
+    <header>
+      <div class="logo">☠️</div>
+      <h1>SKULL SERVER</h1>
+      <p class="subtitle">Ванильный приватный сервер для тёплой компании</p>
+    </header>
+
+    <!-- Подключение к серверу -->
+    <div class="ip-card">
+      <p style="font-size: 0.9rem; color: var(--text-dim);">IP адрес для подключения:</p>
+      <div class="ip-box" id="serverIp">White_Skull.exaroton.me
+      <button class="btn" onclick="copyIp()">Скопировать IP</button>
+    </div>
+
+    <!-- О сервере -->
+    <div class="section">
+      <h2>О нашем проекте</h2>
+      <p>Skull Server — это приватное игровое пространство без приватного спавна, лишних плагинов и доната, влияющего на баланс. Мы ценим ламповую атмосферу, красивую архитектуру и совместные ивенты.</p>
+    </div>
+
+    <!-- Правила -->
+    <div class="section">
+      <h2>Основные правила</h2>
+      <ul>
+        <li>Никакого гриферства и воровства (всё отслеживается по логам).</li>
+        <li>Уважайте других игроков и их постройки.</li>
+        <li>Запрещены читы, x-ray и сторонние модификации, дающие преимущество.</li>
+        <li>Вход только по проходке. На сервере присутствует WhiteList.</li>
+      </ul>
+    </div>
+
+    <!-- Как попасть -->
+    <div class="section">
+      <h2>Как получить доступ?</h2>
+      <p style="margin-bottom: 12px;">Сервер защищён белым списком (WhiteList). Чтобы попасть на сервер нужно купить проходку. Можете ознакомиться с сервером в discord или lolka.</p>
+      <!-- Замените ссылку # на ваш Discord -->
+      <a href="https://lolka.gg/tU5iVzKH8" target="_blank" style="text-decoration: none;">
+        <button class="btn" style="background: #5865F2;">Войти в lolka</button>
+        
+        <a href="https://discord.gg/xwpWWmzEQ" target="_blank" style="text-decoration: none;">
+          <button class="btn" style
+          ="background: #5865f2;">Войти
+         в discord</button>
+      </a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      © 2026 Skull Server. Not an official Minecraft product.
+    </footer>
+
+  </div>
+
+  <!-- Скрипт копирования IP -->
+  <script>
+    function copyIp() {
+      const ipText = document.getElementById("serverIp").innerText;
+      navigator.clipboard.writeText(ipText).then(() => {
+        alert("IP адрес скопирован в буфер обмена!");
+      }).catch(err => {
+        alert("Не удалось скопировать IP. Скопируйте вручную.");
+      });
+    }
+  </script>
+
+</body>
+</html>
